@@ -1,0 +1,10 @@
+embedding_cache/
+__pycache__/
+*.py[cod]
+*.class
+.env
+.env.*
+node_modules/
+.DS_Store
+*.faiss
+*.pkl
