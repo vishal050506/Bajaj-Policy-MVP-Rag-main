@@ -13,6 +13,7 @@ import uuid
 import json
 from datetime import datetime
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Dict, Any
 from dotenv import load_dotenv
@@ -35,8 +36,12 @@ from langchain_community.document_loaders import (
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
-from langchain.prompts import PromptTemplate
-from langchain.schema import Document
+try:
+    from langchain_core.prompts import PromptTemplate
+    from langchain_core.documents import Document
+except ImportError:
+    from langchain.prompts import PromptTemplate
+    from langchain.schema import Document
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -44,13 +49,11 @@ warnings.filterwarnings("ignore")
 warnings.filterwarnings("ignore", "The type initializer for")
 
 # === Load API Keys ===
-load_dotenv()
+load_dotenv(override=True)
 NVIDIA_KEYS = [
-    ("NVIDIA_API_KEY_1", os.getenv("NVIDIA_API_KEY_1")),
-    ("NVIDIA_API_KEY_2", os.getenv("NVIDIA_API_KEY_2")),
-    ("NVIDIA_API_KEY_3", os.getenv("NVIDIA_API_KEY_3")),
-    ("NVIDIA_API_KEY_4", os.getenv("NVIDIA_API_KEY_4")),
-    ("NVIDIA_API_KEY_5", os.getenv("NVIDIA_API_KEY_5")),
+    (k, os.getenv(k).strip())
+    for k in ["NVIDIA_API_KEY_1", "NVIDIA_API_KEY_2", "NVIDIA_API_KEY_3", "NVIDIA_API_KEY_4", "NVIDIA_API_KEY_5"]
+    if os.getenv(k) and os.getenv(k).strip()
 ]
 
 KEY_INDEX = 0
@@ -1222,14 +1225,31 @@ def load_vectorstore_from_cache(file_hash, embedding_model):
 
 
 async def get_next_nvidia_key():
-    global KEY_INDEX
+    global KEY_INDEX, NVIDIA_KEYS
+    if not NVIDIA_KEYS:
+        load_dotenv(override=True)
+        NVIDIA_KEYS = [
+            (k, os.getenv(k).strip())
+            for k in ["NVIDIA_API_KEY_1", "NVIDIA_API_KEY_2", "NVIDIA_API_KEY_3", "NVIDIA_API_KEY_4", "NVIDIA_API_KEY_5"]
+            if os.getenv(k) and os.getenv(k).strip()
+        ]
+    if not NVIDIA_KEYS:
+        return "NO_KEY", None
     async with lock:
-        key_label, key_value = NVIDIA_KEYS[KEY_INDEX]
+        key_label, key_value = NVIDIA_KEYS[KEY_INDEX % len(NVIDIA_KEYS)]
         KEY_INDEX = (KEY_INDEX + 1) % len(NVIDIA_KEYS)
     return key_label, key_value
 
 # === FastAPI App ===
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # === Logger Setup ===
 logging.basicConfig(level=logging.INFO)
@@ -1416,6 +1436,8 @@ def get_adaptive_retrieval_params(question_type, document_type):
     else:
         params = {"k": 20, "lambda_mult": 0.6}
     
+    # Cap k to 8 for fast, focused retrieval and sub-5s LLM generation
+    params["k"] = min(params["k"], 8)
     return params
 
 # === Enhanced Hybrid Retrieval ===
@@ -1691,11 +1713,11 @@ def check_context_relevance(context, question):
 # === Enhanced Answer Trimming ===
 def enhanced_clean_and_trim_answer(text, question_type, document_type, question=""):
     """Enhanced answer cleaning and trimming with NO TRUNCATION to fix cut-off responses"""
-    import nltk
     try:
+        import nltk
         nltk.download('punkt', quiet=True)
         from nltk.tokenize import sent_tokenize, word_tokenize
-    except:
+    except Exception:
         # Fallback if NLTK fails
         def sent_tokenize(text):
             return text.split('. ')
@@ -1793,23 +1815,27 @@ async def enhanced_nvidia_llm_call(context, question, question_type, document_ty
         max_tokens = 1300  # general case
         temperature = 0.2
     
+    # Optimized max_tokens for speed and responsiveness
+    max_tokens = min(max_tokens, 600)
+    
     payload = {
-        "model": "meta/llama-4-maverick-17b-128e-instruct",
+        "model": "minimaxai/minimax-m3.1-flash",
         "messages": messages,
         "max_tokens": max_tokens,
         "temperature": temperature,
         "top_p": 0.9,
-        "frequency_penalty": 0.1,
-        "presence_penalty": 0.1,
         "stream": False
     }
     
-    async with httpx.AsyncClient(timeout=40) as client:
+    async with httpx.AsyncClient(timeout=60) as client:
         for attempt in range(max_retries + 1):
             try:
                 response = await client.post(url, headers=headers, json=payload)
                 if response.status_code == 200:
-                    content = response.json()['choices'][0]['message']['content']
+                    message = response.json()['choices'][0]['message']
+                    content = message.get('content')
+                    if not content and message.get('reasoning_content'):
+                        content = message.get('reasoning_content')
                     # Handle all possible content types from NVIDIA API
                     if isinstance(content, str):
                         raw_answer = content

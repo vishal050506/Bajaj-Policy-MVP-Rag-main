@@ -25,8 +25,17 @@ const ChatBar = () => {
         documents: url,
         questions: [question],
       });
-      const answer = response.data.answers[0];
-      setHistory([...newHistory, { type: 'bot', message: answer }]);
+      if (response.data.error) {
+        setError(response.data.error);
+        setHistory([...newHistory, { type: 'bot', message: response.data.error }]);
+      } else if (response.data.answers && response.data.answers.length > 0) {
+        const answer = response.data.answers[0];
+        setHistory([...newHistory, { type: 'bot', message: answer }]);
+      } else {
+        const msg = 'No answer was returned by the model.';
+        setError(msg);
+        setHistory([...newHistory, { type: 'bot', message: msg }]);
+      }
     } catch (err) {
       const errorMessage = err.response ? err.response.data.error : 'An unexpected error occurred.';
       setError(errorMessage);

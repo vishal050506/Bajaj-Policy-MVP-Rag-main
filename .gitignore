@@ -1,10 +1,39 @@
-embedding_cache/
+# Python virtual environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-*.class
-.env
-.env.*
+*$py.class
+
+# Node / Frontend
 node_modules/
-.DS_Store
+**/node_modules/
+frontend/build/
+.npm/
+
+# Caches and DBs
+embedding_cache/
 *.faiss
 *.pkl
+.cache/
+.pytest_cache/
+
+# Environment and sensitive files
+.env
+.env.*
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test output results
+hackrx_test_results_*.json

@@ -1486,5 +1486,181 @@
       "failed_answers": 0,
       "timestamp": "2025-08-11 23:56:48"
     }
+  },
+  {
+    "request_id": "2bf7dda8",
+    "document_url": "https://raw.githubusercontent.com/mozilla/pdf.js/master/examples/learning/helloworld.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What text is in this document?",
+        "answer": "I encountered an error while processing this question. Please try rephrasing your question or check if the document contains relevant information."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 0,
+      "failed_answers": 1,
+      "timestamp": "2026-11-29 22:53:41"
+    }
+  },
+  {
+    "request_id": "34e678e7",
+    "document_url": "https://raw.githubusercontent.com/mozilla/pdf.js/master/examples/learning/helloworld.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What is written in this document?",
+        "answer": "I encountered an error while processing this question. Please try rephrasing your question or check if the document contains relevant information."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 0,
+      "failed_answers": 1,
+      "timestamp": "2026-11-29 22:55:58"
+    }
+  },
+  {
+    "request_id": "580bb0e7",
+    "document_url": "https://raw.githubusercontent.com/mozilla/pdf.js/master/examples/learning/helloworld.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What is written in this document?",
+        "answer": "I encountered an error while processing this question. Please try rephrasing your question or check if the document contains relevant information."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 0,
+      "failed_answers": 1,
+      "timestamp": "2026-11-29 22:57:35"
+    }
+  },
+  {
+    "request_id": "d9922564",
+    "document_url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What is this document about?",
+        "answer": "I encountered an error while processing this question. Please try rephrasing your question or check if the document contains relevant information."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 0,
+      "failed_answers": 1,
+      "timestamp": "2026-11-29 23:00:12"
+    }
+  },
+  {
+    "request_id": "69818047",
+    "document_url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What is this document about?",
+        "answer": "I encountered an error while processing this question. Please try rephrasing your question or check if the document contains relevant information."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 0,
+      "failed_answers": 1,
+      "timestamp": "2026-11-29 23:00:43"
+    }
+  },
+  {
+    "request_id": "ce147540",
+    "document_url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What is this document about?",
+        "answer": "I encountered an error while processing this question. Please try rephrasing your question or check if the document contains relevant information."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 0,
+      "failed_answers": 1,
+      "timestamp": "2026-11-29 23:03:44"
+    }
+  },
+  {
+    "request_id": "c3e94a30",
+    "document_url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What is this document about?",
+        "answer": "I encountered an error while processing this question. Please try rephrasing your question or check if the document contains relevant information."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 0,
+      "failed_answers": 1,
+      "timestamp": "2026-11-29 23:04:14"
+    }
+  },
+  {
+    "request_id": "522ab9af",
+    "document_url": "https://raw.githubusercontent.com/Azure-Samples/azure-search-openai-demo/main/data/Benefit_Options.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What health insurance plans are available and what is Northwind Health Plus?",
+        "answer": "Zava offers employees two health insurance plans through Northwind Health: **Northwind Health Plus**, a comprehensive plan, and **Northwind Standard**, a basic plan. Under “Northwind Health Plus,” benefits include medical services (hospital stays, doctor visits, lab tests, and X-rays), vision (exams, glasses, and contact lenses), dental (exams, cleanings, and fillings), prescription drugs (generic, brand-name, and specialty), preventive."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 1,
+      "failed_answers": 0,
+      "timestamp": "2026-11-29 23:06:05"
+    }
+  },
+  {
+    "request_id": "88f2f2e5",
+    "document_url": "https://raw.githubusercontent.com/Azure-Samples/azure-search-openai-demo/main/data/Benefit_Options.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What health insurance plans are available and what is Northwind Health Plus?",
+        "answer": "Zava offers employees two health insurance plans through Northwind Health: **Northwind Health Plus** and **Northwind Standard** (“Welcome to Zava!”). **Northwind Health Plus** is the comprehensive plan, covering medical, vision, dental, prescription drugs—including generic, brand-name, and specialty drugs—preventive care, mental health and substance abuse services, hospital stays, doctor visits, lab tests, X-rays, vision exams/glasses/contact lenses, dental exams/cleanings/fillings, and emergency services both in-network and out-of-network (“Northwind Health Plus” and “Comparison of Plans”). It provides access to a variety of in-network primary care physicians, specialists, hospitals, and pharmacies (“Northwind Health Plus”). Both plans cover routine physicals, well-child visits, immunizations, mammograms, colonoscopies, and other cancer screenings; however, **Northwind Standard** does not cover emergency services—including out-of-network emergencies—mental health or substance abuse services, or other out-of-network services (“Comparison of Plans”)."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 1,
+      "failed_answers": 0,
+      "timestamp": "2026-11-29 23:08:37"
+    }
+  },
+  {
+    "request_id": "18191492",
+    "document_url": "https://raw.githubusercontent.com/Azure-Samples/azure-search-openai-demo/main/data/Benefit_Options.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What health insurance plans are available and what is Northwind Health Plus?",
+        "answer": "Zava offers two health insurance plans through Northwind Health: **Northwind Health Plus** and **Northwind Standard** (“Northwind Health Plus,” “Northwind Standard,” and “Comparison of Plans”). **Northwind Health Plus** is the comprehensive plan, covering medical services (hospital stays, doctor visits, lab tests, X-rays), vision (exams, glasses, contact lenses), dental (exams, cleanings, fillings), prescription drugs (generic, brand-name, and specialty), preventive care (routine physicals, well-child visits, immunizations, mammograms, colonoscopies and other cancer screenings), mental health/substance abuse services, emergency services both in- and out-of-network, and out-of-network services generally; members may use in-network primary care physicians, specialists, hospitals, and pharmacies. **Northwind Standard** is the basic alternative: it covers doctor visits and lab tests; vision exams and glasses; dental exams, cleanings, and fillings; generic and brand-name drugs; and preventive care—but excludes hospital stays, X-rays, contact lenses, specialty drugs, emergency services, mental health/substance abuse coverage, and all out-of-network services."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 1,
+      "failed_answers": 0,
+      "timestamp": "2026-11-29 23:09:07"
+    }
+  },
+  {
+    "request_id": "cdaad279",
+    "document_url": "https://raw.githubusercontent.com/Azure-Samples/azure-search-openai-demo/main/data/Benefit_Options.pdf",
+    "questions_and_answers": [
+      {
+        "question": "What is Northwind Health Plus?",
+        "answer": "Northwind Health Plus is a comprehensive health insurance plan offered to Zava employees through Northwind Health, providing medical, vision, dental, prescription drug, mental health and substance abuse, and preventive care coverage, with access to a variety of in-network primary care physicians, specialists, hospitals, and pharmacies (\"Northwind Health Plus\" section). It uniquely covers emergency services both in-network and out-of-network, as well as out-of-network services generally. Under the \"Comparison of Plans\" section, it covers routine physicals, well-child visits, immun."
+      }
+    ],
+    "summary": {
+      "total_questions": 1,
+      "successful_answers": 1,
+      "failed_answers": 0,
+      "timestamp": "2026-11-29 23:10:05"
+    }
   }
 ]
